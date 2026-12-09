@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fi" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helsinki Express Taxi | Helsinki Express Taxi</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #f5b400;
+      --primary-hover: #d99f00;
+      --dark: #111827;
+      --dark-secondary: #1f2937;
+      --light-bg: #f9fafb;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-main);
+      background-color: var(--light-bg);
+      line-height: 1.6;
+    }
+
+    /* Yläpalkki */
+    header {
+      background-color: var(--dark);
+      color: var(--white);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--white);
+    }
+
+    .header-phone {
+      background-color: var(--primary);
+      color: var(--dark);
+      padding: 8px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .header-phone:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Pääosio (Hero) */
+    .hero {
+       background: linear-gradient(rgba(17, 24, 39, 0.45), rgba(17, 24, 39, 0.65)),
+        url('auto.jpg') center bottom/cover no-repeat;
+      color: #fde047;
+	  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+      padding: 70px 5%;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+      min-height: 550px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #e5e7eb;
+      margin-bottom: 25px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Varauslomake */
+    .booking-card {
+      background: var(--white);
+      color: var(--text-main);
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .booking-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+      color: var(--dark);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px;
+      display: inline-block;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: var(--primary);
+      color: var(--dark);
+      border: none;
+      padding: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--primary-hover);
+    }
+
+    #booking-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 10px;
+      background-color: #d1fae5;
+      color: #065f46;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Palvelut ja hinnoittelu -osio */
+    .section {
+      padding: 60px 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* يوسط الصورة والنصوص */
+      text-align: center;
+      padding: 25px 20px; /* مسافة داخلية مريحة حول المحتوى */
+    }
+    .card img {
+      width: 170px;        /* تم التكبير من 120px إلى 170px */
+      height: 170px;       /* تم التكبير من 120px إلى 170px */
+      border-radius: 50%;  /* يحافظ على الشكل الدائري الكامل */
+      object-fit: cover;
+      object-position: top center; /* يبقي الرأس في الأعلى دون قص */
+      border: 4px solid var(--primary); /* إطار ذهبي أعرض قليلاً ليناسب الحجم الجديد */
+      margin-bottom: 18px;
+    }
+
+
+    .card-body {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-grow: 1;
+    }
+    .card-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card-body p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    .price-tag {
+      margin-top: auto;
+      align-self: center;
+    }
+
+    /* Alatunniste ja yhteystiedot */
+    footer {
+      background-color: var(--dark);
+      color: #d1d5db;
+      padding: 45px 5% 25px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    footer h4 {
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid var(--dark-secondary);
+      padding-top: 20px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 5%;
+      }
+      .hero-text h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Yläpalkki -->
+  <header>
+    <a href="#" class="logo">KHALIL <span>TAXI</span></a>
+<a href="tel:+358449857583" class="header-phone">Soita nyt: 044 985 7583</a>
+<a href="tel:+358465242976" class="header-phone">Soita nyt: 046 524 2976</a>
+
+  </header>
+
+  <!-- Pääosio -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Nopea ja luotettava taksipalvelu Helsingissä ja lentoasemalla, 24/7</h1>
+	  
+      <p>Viemme sinut perille turvallisesti ja täysin mukavasti – kiintein, läpinäkyvin hinnoin ja ilman piilokuluja. Ammattitaitoiset kuljettajat ja nykyaikaiset ajoneuvot.</p>
+      <div class="badges">
+        <span class="badge">✓ Saatavilla ympäri vuorokauden</span>
+        <span class="badge">✓ Helsinki-Vantaan lentokenttäkuljetus</span>
+        <span class="badge">✓ Maksu kortilla tai käteisellä</span>
+      </div>
+    </div>
+
+    <!-- Pikavarauslomake -->
+    <div class="booking-card">
+      <h2>Varaa matkasi nyt</h2>
+      <form id="taxiForm">
+        <div class="form-group">
+          <label for="pickup">Lähtökohta</label>
+          <input type="text" id="pickup" placeholder="Esimerkki: Helsingin rautatieasema tai oma osoitteesi" required />
+        </div>
+        <div class="form-group">
+          <label for="dropoff">Määränpää</label>
+          <input type="text" id="dropoff" placeholder="Esimerkki: Helsinki-Vantaan lentoasema (Vantaa)" required />
+        </div>
+        <div class="form-group">
+          <label for="carType">Ajoneuvotyyppi</label>
+          <select id="carType">
+            <option value="standard">Tavallinen auto (1–4 matkustajaa)</option>
+           
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="phone">Puhelinnumero vahvistusta varten</label>
+          <input type="tel" id="phone" placeholder="040 123 4567" required />
+        </div>
+        <button type="submit" class="btn-submit">Lähetä varauspyyntö</button>
+        <div id="booking-msg">Pyyntösi on vastaanotettu onnistuneesti! Kuljettaja ottaa sinuun yhteyttä muutaman minuutin kuluessa.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Palveluosasto -->
+  <section class="section">
+    <h2 class="section-title">Palvelumme ja arvioidut hinnat</h2>
+    <p class="section-subtitle">Palvelemme Helsingin seudulla – Espoo ja Vantaa mukaan lukien – ympäri vuorokauden.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <img src="ahmad.jpg" alt="Taksi kaupungissa" />
+        <div class="card-body">
+          <h3>Kuljetus Helsinki-Vantaan lentoasemalle</h3>
+          <p>Suora nouto- ja jättöpalvelu Helsinki-Vantaan lentoasemalle ja sieltä pois, sisältäen lentojen aikataulujen seurannan.</p>
+          <span class="price-tag">Alkaen 35 €</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="Alaa.jpg" alt="Matkat kaupungin sisällä" />
+        <div class="card-body">
+          <h3>Matkat kaupungin sisällä</h3>
+          <p>Nopea ja mukava kuljetus kaikkiin päivittäisiin menoihisi – olipa kyseessä käynti sairaalassa tai liiketapaaminen.</p>
+          <span class="price-tag">Käyttöperusteinen hinta tai kiinteä hinta</span>
+        </div>
+      </div>
+ </div>
+    </div>
+  </section>
+
+  <!-- Alatunniste -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Helsinki Express Taksi</h4>
+        <p>Suomessa toimiva, luvanvarainen henkilökuljetusyritys; panostamme täsmällisyyteen ja asiakkaidemme täydelliseen mukavuuteen.</p>
+      </div>
+      <div>
+        <h4>Yhteystiedot</h4>
+        <p style="display: flex; align-items: center; gap: 10px;">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5b400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+  </svg>
+  <a href="tel:+358449857583" style="color: inherit; text-decoration: none;">+358 44 985 7583</a>
+</p>
+		<p style="display: flex; align-items: center; gap: 10px;">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5b400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+  </svg>
+  <a href="tel:+358449857583" style="color: inherit; text-decoration: none;">+358 46 524 2976</a>
+</p>
+		<p>Y-tunnus: 3532378-2</p>
+		<p style="display: flex; align-items: center; gap: 10px;">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5b400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+  </svg>
+  <a href="mailto:info@example-taxi.fi" style="color: inherit; text-decoration: none;">info@example-taxi.fi</a>
+</p>
