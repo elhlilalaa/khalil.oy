@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
   <style>
+  
     :root {
       --primary: #f5b400;
       --primary-hover: #d99f00;
@@ -123,15 +124,116 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
     }
 
-    .booking-card h2 {
-      font-size: 1.35rem;
-      margin-bottom: 18px;
-      color: var(--dark);
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 8px;
-      display: inline-block;
+    .booking-card {
+    background: rgba(255, 255, 255, 0.52);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    color: var(--text-main);
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    text-shadow: none;
+    border: 1px solid rgba(255,255,255,0.35);
+}
+
+/* إزالة الخلفية البيضاء الداخلية */
+.booking-simple {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    text-align: center;
+    max-width: 100%;
+    margin: 15px auto 0;
+}
+
+.booking-simple h2 {
+    color: #111827;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.booking-simple p {
+    color: #111827;
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+/* أزرار الاتصال والواتساب */
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f5b400;
+    padding: 15px;
+    border-radius: 13px;
+}
+
+.booking-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 17px;
+    transition: 0.2s;
+}
+
+.booking-btn.phone {
+    color: #111827;
+    background: transparent;
+    flex: 1;
+}
+
+.booking-btn.phone:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.booking-btn.whatsapp {
+    background: #25D366;
+    color: white;
+    white-space: nowrap;
+}
+
+.booking-btn.whatsapp:hover {
+    background: #1da851;
+    transform: translateY(-2px);
+}
+
+.booking-btn svg {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 500px) {
+    .booking-card {
+        padding: 18px 12px;
     }
 
+    .contact-row {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .booking-btn {
+        font-size: 15px;
+    }
+
+    .booking-btn.phone {
+        flex: 1 1 100%;
+    }
+}
         .form-group {
       margin-bottom: 14px;
     }
@@ -326,9 +428,7 @@
   <!-- Yläpalkki -->
   <header>
     <a href="#" class="logo">KHALIL <span>TAXI</span></a>
-<a href="tel:+358449857583" class="header-phone">Soita nyt: 044 985 7583</a>
-<a href="tel:+358 46 544 4011" class="header-phone">Soita nyt: 046 544 4011</a>
-<a href="tel:+358465242976" class="header-phone">Soita nyt: 046 524 2976</a>
+
 
 
   </header>
@@ -349,29 +449,86 @@
     <!-- Pikavarauslomake -->
     <div class="booking-card">
       <h2>Varaa matkasi nyt</h2>
-      <form id="taxiForm">
-        <div class="form-group">
-          <label for="pickup">Lähtökohta</label>
-          <input type="text" id="pickup" placeholder="Esimerkki: Helsingin rautatieasema tai oma osoitteesi" required />
-        </div>
-        <div class="form-group">
-          <label for="dropoff">Määränpää</label>
-          <input type="text" id="dropoff" placeholder="Esimerkki: Helsinki-Vantaan lentoasema (Vantaa)" required />
-        </div>
-        <div class="form-group">
-          <label for="carType">Ajoneuvotyyppi</label>
-          <select id="carType">
-            <option value="standard">Tavallinen auto (1–4 matkustajaa)</option>
-           
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="phone">Puhelinnumero vahvistusta varten</label>
-          <input type="tel" id="phone" placeholder="040 123 4567" required />
-        </div>
-        <button type="submit" class="btn-submit">Lähetä varauspyyntö</button>
-        <div id="booking-msg">Pyyntösi on vastaanotettu onnistuneesti! Kuljettaja ottaa sinuun yhteyttä muutaman minuutin kuluessa.</div>
-      </form>
+      <section class="booking-simple">
+  <h2>Tarvitsetko taksia?</h2>
+  <p>Varaa matkasi helposti soittamalla tai WhatsAppilla.</p>
+
+  <div class="contact-row">
+  <a href="tel:+358449857583" class="booking-btn">
+    اتصل الآن: 044 985 7583
+  </a>
+  
+
+  <a href="https://wa.me/358449857583"
+     class="whatsapp-icon"
+     aria-label="واتساب">💬</a>
+</div>
+  
+  
+  
+  <div class="contact-row">
+  <a href="tel:+358465444011" class="booking-btn">
+    اتصل الآن: 046 544 4011
+  </a>
+
+  <a href="https://wa.me/358465444011"
+     class="whatsapp-icon"
+     aria-label="واتساب">💬</a>
+</div>
+
+  <div class="contact-row">
+  <a href="tel:+358465242976" class="booking-btn">
+    اتصل الآن: 046 524 2976
+  </a>
+
+  <a href="https://wa.me/358465242976"
+     class="whatsapp-icon"
+     aria-label="واتساب">💬</a>
+</div>
+
+  <a href="https://wa.me/358449857583"
+     class="booking-btn whatsapp">
+    Varaa WhatsAppilla
+  </a>
+
+  <p>✓ Maksu kortilla tai käteisellä</p>
+</section>
+
+<style>
+.booking-simple {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    text-align: center;
+    max-width: 100%;
+    margin: 15px auto 0;
+}
+.booking-simple h2 {
+    color: #111827;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+.booking-simple p {
+    color: #111827;
+    font-size: 18px;
+    margin: 12px 0;
+}
+.booking-btn {
+  display: block;
+  background: #fbb900;
+  color: #111827;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 19px;
+}
+.booking-btn.whatsapp {
+  background: #25D366;
+  color: white;
+}
+</style>
     </div>
   </section>
 
