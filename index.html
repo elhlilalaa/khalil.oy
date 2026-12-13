@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="fi" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -103,16 +103,11 @@ nav .brand {
   color: #FFC107;
 }
 
-/* Hero Section - Original taxi.jpg on the left, text & button on the right */
+/* Hero Section - Guaranteed Image Loading with <img> Tag */
 header {
+  position: relative;
   min-height: 68vh;
   background-color: #111;
-  background-image:
-    linear-gradient(to left, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.15) 100%),
-    url('taxi.jpg');
-  background-size: cover;
-  background-position: 30% center;
-  background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -120,14 +115,43 @@ header {
   text-align: right;
   color: white;
   padding: 45px 6% 40px;
+  overflow: hidden;
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 30% center;
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.15) 100%);
+  z-index: 2;
 }
 
 .hero-side-box {
+  position: relative;
+  z-index: 3;
   max-width: 540px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 20px;
+}
+
+html[dir="rtl"] header {
+  align-items: flex-start;
+  text-align: right;
+}
+
+html[dir="rtl"] .hero-side-box {
+  align-items: flex-start;
 }
 
 header h1 {
@@ -169,10 +193,12 @@ header h1 span {
     justify-content: flex-start;
     align-items: center;
     text-align: center;
-    background-image:
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.45) 100%),
-      url('taxi.jpg');
-    background-position: 70% center;
+  }
+  .hero-bg-img {
+    object-position: 70% center;
+  }
+  .hero-overlay {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.45) 100%);
   }
   .hero-side-box {
     max-width: 100%;
@@ -324,6 +350,7 @@ header h1 span {
   font-weight: bold;
   color: #333;
   text-decoration: none;
+  direction: ltr;
 }
 
 .driver-actions {
@@ -359,7 +386,7 @@ header h1 span {
   color: white;
 }
 
-/* Booking Form - Placed at the Bottom */
+/* Booking Form */
 .booking-card {
   background: white;
   padding: 35px 30px;
@@ -512,6 +539,10 @@ header h1 span {
   text-align: left;
 }
 
+html[dir="rtl"] .modal-driver-btn {
+  text-align: right;
+}
+
 .modal-driver-btn:hover {
   background: #eafaf1;
   border-color: #25D366;
@@ -540,6 +571,8 @@ header h1 span {
 .modal-driver-info div span {
   font-size: 13px;
   color: #555;
+  direction: ltr;
+  display: inline-block;
 }
 
 .modal-driver-btn i {
@@ -577,6 +610,8 @@ header h1 span {
 .about-grid a {
   color: #25D366;
   text-decoration: none;
+  direction: ltr;
+  display: inline-block;
 }
 
 footer {
@@ -591,6 +626,7 @@ footer {
   font-size: 14px;
   color: #aaa;
   margin-top: 6px;
+  direction: ltr;
 }
 </style>
 </head>
@@ -605,11 +641,14 @@ footer {
       <button type="button" class="lang-btn active" onclick="setLanguage('fi', this)">FI</button>
       <button type="button" class="lang-btn" onclick="setLanguage('en', this)">EN</button>
       <button type="button" class="lang-btn" onclick="setLanguage('sv', this)">SV</button>
+      <button type="button" class="lang-btn" onclick="setLanguage('ar', this)">AR</button>
     </div>
   </div>
 </nav>
 
 <header>
+  <img src="taxi.jpg" class="hero-bg-img" alt="Khalil Taxi" onerror="handleTaxiImgError(this)">
+  <div class="hero-overlay"></div>
   <div class="hero-side-box">
     <h1 id="heroTitle">Nopea ja luotettava <span>taksipalvelu</span> Helsingissä ja lentoasemalla, 24/7</h1>
     <a href="#booking" class="hero-cta" id="heroCta"><i class="fab fa-whatsapp"></i> Varaa taksi nyt</a>
@@ -816,8 +855,19 @@ footer {
 </footer>
 
 <script>
+const taxiCandidates = ["taxi.jpg", "Taxi.jpg", "TAXI.JPG", "taxi.jpeg", "taxi.png", "taxi.webp"];
+let taxiCandidateIdx = 0;
+
+function handleTaxiImgError(img) {
+  taxiCandidateIdx++;
+  if (taxiCandidateIdx < taxiCandidates.length) {
+    img.src = taxiCandidates[taxiCandidateIdx];
+  }
+}
+
 const translations = {
   fi: {
+    dir: "ltr",
     navBadge: '<i class="fas fa-clock"></i> Helsinki &amp; Lentoasema 24/7',
     heroTitle: "Nopea ja luotettava <span>taksipalvelu</span> Helsingissä ja lentoasemalla, 24/7",
     heroCta: '<i class="fab fa-whatsapp"></i> Varaa taksi nyt',
@@ -861,6 +911,7 @@ const translations = {
     contactTitle: "Yhteystiedot"
   },
   en: {
+    dir: "ltr",
     navBadge: '<i class="fas fa-clock"></i> Helsinki &amp; Airport 24/7',
     heroTitle: "Fast and reliable <span>taxi service</span> in Helsinki and at the airport, 24/7",
     heroCta: '<i class="fab fa-whatsapp"></i> Book a taxi now',
@@ -904,6 +955,7 @@ const translations = {
     contactTitle: "Contact Information"
   },
   sv: {
+    dir: "ltr",
     navBadge: '<i class="fas fa-clock"></i> Helsingfors &amp; Flygplats 24/7',
     heroTitle: "Snabb och pålitlig <span>taxiservice</span> i Helsingfors och på flygplatsen, 24/7",
     heroCta: '<i class="fab fa-whatsapp"></i> Boka taxi nu',
@@ -945,6 +997,50 @@ const translations = {
     aboutDesc: "Licensierat persontransportföretag i Finland; vi satsar på punktlighet och fullständig komfort för våra kunder.",
     aboutPay: '<i class="fas fa-check-circle" style="color:#25D366;"></i> Betala med kort eller kontant',
     contactTitle: "Kontaktuppgifter"
+  },
+  ar: {
+    dir: "rtl",
+    navBadge: '<i class="fas fa-clock"></i> هلسنكي والمطار 24/7',
+    heroTitle: "خدمة <span>تاكسي</span> سريعة وموثوقة في هلسنكي والمطار على مدار الساعة 24/7",
+    heroCta: '<i class="fab fa-whatsapp"></i> احجز تاكسي الآن',
+    feat1: '<i class="fas fa-check-circle"></i> متوفرون على مدار الساعة',
+    feat2: '<i class="fas fa-check-circle"></i> توصيل مطار هلسنكي فانتا',
+    feat3: '<i class="fas fa-check-circle"></i> الدفع بالبطاقة أو نقداً',
+    bookTitle: "احجز رحلتك الآن",
+    bookDesc: "أدخل بيانات الرحلة واضغط على الزر الأخضر – واختر السائق الذي تريد إرسال الحجز إليه.",
+    lblName: "الاسم",
+    phName: "اسم العميل",
+    lblPickup: "نقطة الانطلاق",
+    phPickup: "مثال: Kamppi, Helsinki",
+    lblDest: "الوجهة",
+    phDest: "مثال: Helsinki-Vantaan lentoasema",
+    lblDate: "التاريخ",
+    lblTime: "الوقت",
+    lblPay: "طريقة الدفع",
+    optCard: "الدفع بالبطاقة",
+    optCash: "الدفع نقداً",
+    lblNotes: "ملاحظات إضافية",
+    phNotes: "رقم الرحلة الجوية، الحقائب، إلخ.",
+    btnSubmitForm: '<i class="fab fa-whatsapp"></i> احجز عبر واتساب',
+    driversTitle: "سائقونا",
+    driversDesc: "يمكنك الاتصال أو مراسلة السائق الذي تفضله مباشرة.",
+    callTxt: "اتصال",
+    servTitle: "خدماتنا والأسعار التقديرية",
+    servDesc: "نخدم منطقة هلسنكي الكبرى – بما في ذلك إسبو وفانتا – على مدار الساعة.",
+    s1Title: "التوصيل من وإلى مطار هلسنكي فانتا",
+    s1Desc: "خدمة استقبال وتوصيل مباشرة إلى مطار هلسنكي فانتا ومنه، مع متابعة مواعيد الرحلات الجوية.",
+    s1Price: "ابتداءً من 35 €",
+    s2Title: "رحلات المسافات الطويلة",
+    s2Desc: "رحلات آمنة ومريحة للمسافات الطويلة في جميع أنحاء فنلندا – دائماً بسعر متفق عليه مسبقاً.",
+    s2Price: "اطلب عرض سعر أو سعراً ثابتاً",
+    s3Title: "التنقلات داخل المدينة",
+    s3Desc: "توصيل سريع ومريح لجميع مشاويرك اليومية – سواء لزيارة المستشفى أو لاجتماعات العمل.",
+    s3Price: "حسب العداد أو بسعر ثابت",
+    modalTitle: "اختر السائق",
+    modalSub: "اضغط على السائق لإرسال حجزك عبر واتساب:",
+    aboutDesc: "شركة نقل ركاب مرخصة تعمل في فنلندا؛ نحرص على الدقة في المواعيد والراحة التامة لعملائنا.",
+    aboutPay: '<i class="fas fa-check-circle" style="color:#25D366;"></i> الدفع بالبطاقة أو نقداً',
+    contactTitle: "معلومات التواصل"
   }
 };
 
@@ -952,6 +1048,9 @@ function setLanguage(lang, btn) {
   document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   const t = translations[lang];
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
 
   document.getElementById("navBadge").innerHTML = t.navBadge;
   document.getElementById("heroTitle").innerHTML = t.heroTitle;
