@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Helsinki Express Taxi | Khalil Taxi</title>
+<title>Taxi Khalil Oy</title>
 <script>
   const cdn = "cdnjs." + "cloudflare" + ".com";
   const faLink = document.createElement("link");
@@ -27,29 +27,28 @@ html {
 body {
   background: #f5f5f5;
   color: #333;
-  line-height: 1.6;
 }
 
-/* Navbar */
+/* Top Navbar */
 nav {
   background: #111;
   color: #FFC107;
-  padding: 15px 24px;
+  padding: 14px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.45);
   gap: 12px;
   flex-wrap: wrap;
 }
 
 nav .brand {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: bold;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -58,7 +57,7 @@ nav .brand {
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -103,296 +102,122 @@ nav .brand {
   color: #FFC107;
 }
 
-/* Hero Section - Desktop Unchanged */
+/* Original Header Preserved */
 header {
-  position: relative;
-  width: 100%;
-  background-color: #efefef;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-end;
-  text-align: right;
-  color: white;
-  padding: 50px 6%;
-  min-height: 540px;
-  overflow: hidden;
-}
-
-.hero-bg-img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 55%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center center;
-  z-index: 1;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to left, #111111 0%, #1a1a1a 46%, rgba(26, 26, 26, 0.0) 65%);
-  z-index: 2;
-}
-
-.hero-side-box {
-  position: relative;
-  z-index: 3;
-  max-width: 48%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 22px;
-}
-
-html[dir="rtl"] header {
-  align-items: flex-start;
-  text-align: right;
-}
-
-html[dir="rtl"] .hero-bg-img {
-  left: auto;
-  right: 0;
-}
-
-html[dir="rtl"] .hero-overlay {
-  background: linear-gradient(to right, #111111 0%, #1a1a1a 46%, rgba(26, 26, 26, 0.0) 65%);
-}
-
-html[dir="rtl"] .hero-side-box {
-  align-items: flex-start;
-}
-
-header h1 {
-  font-size: clamp(24px, 3.6vw, 40px);
-  color: #ffffff;
-  font-weight: bold;
-  line-height: 1.28;
-}
-
-header h1 span {
-  color: #FFC107;
-}
-
-.hero-cta {
-  background: #25D366;
-  color: white;
-  text-decoration: none;
-  padding: 14px 32px;
-  border-radius: 30px;
-  font-size: 17px;
-  font-weight: bold;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.45);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: 0.2s;
-}
-
-.hero-cta:hover {
-  background: #1ebe5d;
-  transform: scale(1.03);
-}
-
-/* Mobile Layout - Text Stays Above Car, Only Green Button Moves Below Image */
-@media (max-width: 768px) {
-  header {
-    min-height: auto;
-    padding: 0;
-    background-color: #efefef;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .hero-bg-img {
-    position: relative;
-    width: 100%;
-    height: auto;
-    max-height: none;
-    display: block;
-    object-fit: contain;
-  }
-
-  .hero-overlay {
-    display: block;
-    bottom: auto;
-    height: 36%;
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.78) 0%,
-      rgba(0, 0, 0, 0.32) 65%,
-      rgba(0, 0, 0, 0) 100%
-    );
-  }
-
-  .hero-side-box {
-    display: contents;
-  }
-
-  header h1 {
-    position: absolute;
-    top: 22px;
-    left: 16px;
-    right: 16px;
-    z-index: 3;
-    font-size: 22px;
-    text-align: center;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.95);
-  }
-
-  .hero-cta {
-    position: relative;
-    z-index: 3;
-    margin: 14px auto 18px;
-    padding: 12px 26px;
-    font-size: 15px;
-    border-radius: 26px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
-  }
-
-  html[dir="rtl"] header {
-    align-items: center;
-    text-align: center;
-  }
-
-  html[dir="rtl"] .hero-bg-img {
-    right: auto;
-  }
-
-  html[dir="rtl"] .hero-overlay {
-    bottom: auto;
-    height: 36%;
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.78) 0%,
-      rgba(0, 0, 0, 0.32) 65%,
-      rgba(0, 0, 0, 0) 100%
-    );
-  }
-}
-
-/* Container */
-.container {
-  max-width: 1120px;
-  margin: auto;
-  padding: 50px 20px;
-}
-
-.section-title {
-  text-align: center;
-  font-size: 32px;
-  font-weight: bold;
-  margin-bottom: 12px;
-  color: #111;
-}
-
-.section-desc {
-  text-align: center;
-  color: #555;
-  max-width: 680px;
-  margin: 0 auto 35px;
-  font-size: 16px;
-}
-
-/* Feature Strip */
-.features-strip {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-bottom: 45px;
-}
-
-.feature-pill {
-  background: white;
-  border: 1px solid #e0e0e0;
-  color: #222;
-  padding: 10px 18px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.feature-pill i {
-  color: #25D366;
-}
-
-/* Services */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  margin-bottom: 55px;
-}
-
-.service-card {
-  background: white;
-  border-radius: 16px;
-  padding: 28px 24px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  min-height: 68vh;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0.72) 100%), url('taxi.jpg');
+  background-size: cover;
+  background-position: 70% center;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border-top: 4px solid #FFC107;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 40px 20px 35px;
 }
 
-.service-icon {
-  font-size: 30px;
+header h1 {
+  font-size: clamp(36px, 6vw, 60px);
   color: #FFC107;
-  margin-bottom: 14px;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.9);
 }
 
-.service-card h3 {
-  color: #111;
-  font-size: 20px;
+.hero-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 700px;
+}
+
+header p {
+  font-size: clamp(16px, 2.5vw, 20px);
+  color: #ffffff;
+  text-shadow: 1px 1px 8px rgba(0,0,0,0.95);
+  line-height: 1.4;
+}
+
+.quick-book-btn {
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-book-btn:hover {
+  background: #1ebe5d;
+  transform: scale(1.04);
+}
+
+@media (max-width: 768px) {
+  header {
+    min-height: 56vh;
+    background-position: center center;
+    padding: 30px 15px 25px;
+  }
+}
+
+.section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 70px 20px;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 40px;
+}
+
+/* Services */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.service {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.service h3 {
+  color: #FFC107;
+  font-weight: bold;
   margin-bottom: 10px;
 }
 
-.service-card p {
-  color: #555;
-  margin-bottom: 18px;
-  font-size: 15px;
-}
-
-.price-tag {
-  display: inline-block;
-  background: #fff8e1;
-  color: #9e7700;
-  border: 1px solid #FFC107;
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 14px;
-  align-self: flex-start;
-}
-
-/* Drivers Section */
-.drivers-section {
+/* Drivers - Upgraded Cards with Phone Number, Soita & WhatsApp Buttons */
+.drivers-container {
   background: white;
-  border-radius: 16px;
-  padding: 40px 25px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-  margin-bottom: 55px;
+  border-radius: 18px;
+  padding: 32px 24px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
 }
 
-.driver-cards {
+.drivers {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 24px;
 }
 
-.driver-card {
+.driver {
   background: #f9f9f9;
-  border: 1px solid #e0e0e0;
-  border-radius: 14px;
-  padding: 24px 20px;
+  border: 1px solid #e4e4e4;
+  padding: 26px 20px;
+  border-radius: 16px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -400,22 +225,23 @@ header h1 span {
   gap: 10px;
 }
 
-.driver-avatar {
-  width: 100px;
-  height: 100px;
+.driver-photo {
+  width: 105px;
+  height: 105px;
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid #FFD700;
 }
 
-.driver-name {
+.driver h3 {
   font-size: 20px;
   font-weight: bold;
   color: #111;
+  margin-top: 4px;
 }
 
 .driver-phone {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: bold;
   color: #333;
   text-decoration: none;
@@ -426,13 +252,12 @@ header h1 span {
   display: flex;
   gap: 10px;
   width: 100%;
-  justify-content: center;
   margin-top: 8px;
 }
 
 .btn-call, .btn-wa {
   flex: 1;
-  padding: 10px 12px;
+  padding: 11px 12px;
   border-radius: 8px;
   font-size: 14px;
   font-weight: bold;
@@ -443,6 +268,7 @@ header h1 span {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  transition: 0.2s;
 }
 
 .btn-call {
@@ -450,57 +276,66 @@ header h1 span {
   color: #111;
 }
 
+.btn-call:hover {
+  background: #eab000;
+}
+
 .btn-wa {
   background: #25D366;
   color: white;
 }
 
-/* Booking Form */
-.booking-card {
-  background: white;
-  padding: 35px 30px;
-  border-radius: 16px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-  max-width: 720px;
-  margin: 0 auto 20px;
+.btn-wa:hover {
+  background: #1ebe5d;
 }
 
-.booking-card input,
-.booking-card select,
-.booking-card textarea {
+/* Booking Form */
+.booking {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-width: 700px;
+  margin: auto;
+}
+
+.booking input,
+.booking select,
+.booking textarea {
   width: 100%;
   padding: 14px;
-  margin: 6px 0 16px;
+  margin: 6px 0 14px;
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 16px;
   background: white;
-  color: #111;
+  color: #333;
 }
 
-.two-col {
+.booking-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 15px;
 }
 
 .field-group label {
-  font-size: 14px;
-  font-weight: bold;
-  color: #444;
   display: block;
+  font-size: 14px;
+  color: #555;
+  margin-top: 4px;
+  font-weight: bold;
 }
 
-@media (max-width: 550px) {
-  .two-col {
+@media (max-width: 500px) {
+  .booking-row {
     grid-template-columns: 1fr;
     gap: 0;
   }
 }
 
-.submit-btn {
+.booking button[type="submit"] {
   width: 100%;
-  padding: 16px;
+  padding: 15px;
   background: #25D366;
   border: none;
   border-radius: 8px;
@@ -508,14 +343,14 @@ header h1 span {
   font-size: 18px;
   font-weight: bold;
   cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
   margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
-.submit-btn:hover {
+.booking button[type="submit"]:hover {
   background: #1ebe5d;
 }
 
@@ -523,15 +358,15 @@ header h1 span {
 #destinationSuggestions {
   background: white;
   border: 1px solid #ccc;
-  border-radius: 8px;
-  max-height: 180px;
+  max-height: 200px;
   overflow-y: auto;
-  margin-top: -12px;
-  margin-bottom: 14px;
+  margin-top: -10px;
+  margin-bottom: 12px;
+  border-radius: 8px;
 }
 
 .suggestion {
-  padding: 10px 14px;
+  padding: 10px;
   cursor: pointer;
 }
 
@@ -539,7 +374,7 @@ header h1 span {
   background: #f0f0f0;
 }
 
-/* Driver Picker Modal */
+/* Driver Selection Popup Modal */
 .modal-overlay {
   display: none;
   position: fixed;
@@ -606,6 +441,7 @@ header h1 span {
   border-radius: 12px;
   cursor: pointer;
   text-align: left;
+  transition: 0.2s;
 }
 
 html[dir="rtl"] .modal-driver-btn {
@@ -649,34 +485,20 @@ html[dir="rtl"] .modal-driver-btn {
   font-size: 24px;
 }
 
-/* About & Footer */
-.about-contact {
+/* Contact */
+.contact {
   background: #222;
   color: white;
-  padding: 55px 20px;
+  padding: 60px 20px;
+  text-align: center;
 }
 
-.about-grid {
-  max-width: 1100px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 40px;
-}
-
-.about-grid h4 {
-  color: #FFC107;
+.contact p {
+  margin: 12px 0;
   font-size: 22px;
-  margin-bottom: 14px;
 }
 
-.about-grid p {
-  color: #ddd;
-  margin-bottom: 10px;
-  font-size: 17px;
-}
-
-.about-grid a {
+.contact a {
   color: #25D366;
   text-decoration: none;
   direction: ltr;
@@ -687,14 +509,14 @@ footer {
   background: black;
   color: white;
   text-align: center;
-  padding: 20px 15px;
-  font-size: 15px;
+  padding: 18px 15px;
+  line-height: 1.6;
 }
 
 .developer-credit {
   font-size: 14px;
   color: #aaa;
-  margin-top: 6px;
+  margin-top: 4px;
   direction: ltr;
 }
 </style>
@@ -703,7 +525,7 @@ footer {
 <body>
 
 <nav>
-  <div class="brand"><i class="fas fa-taxi"></i> KHALIL TAXI</div>
+  <div class="brand"><i class="fas fa-taxi"></i> TAXI KHALIL</div>
   <div class="nav-right">
     <span class="nav-badge" id="navBadge"><i class="fas fa-clock"></i> Helsinki &amp; Lentoasema 24/7</span>
     <div class="lang-switch">
@@ -716,62 +538,43 @@ footer {
 </nav>
 
 <header>
-  <img src="auto.jpg" class="hero-bg-img" alt="Khalil Taxi" onerror="handleTaxiImgError(this)">
-  <div class="hero-overlay"></div>
-  <div class="hero-side-box">
-    <h1 id="heroTitle">Nopea ja luotettava <span>taksipalvelu</span> Helsingissä ja lentoasemalla, 24/7</h1>
-    <a href="#booking" class="hero-cta" id="heroCta"><i class="fab fa-whatsapp"></i> Varaa taksi nyt</a>
+  <h1>Taxi Khalil</h1>
+  <div class="hero-bottom">
+    <p id="heroSub">Luotettava taksi Helsingissä ja lentoasemalla 24/7 – kiinteät ja läpinäkyvät hinnat.</p>
+    <a href="#booking" class="quick-book-btn" id="heroCta"><i class="fab fa-whatsapp"></i> Varaa Taksi Nyt</a>
   </div>
 </header>
 
-<div class="container">
-
-  <div class="features-strip">
-    <div class="feature-pill" id="feat1"><i class="fas fa-check-circle"></i> Saatavilla ympäri vuorokauden</div>
-    <div class="feature-pill" id="feat2"><i class="fas fa-check-circle"></i> Helsinki-Vantaan lentokenttäkuljetus</div>
-    <div class="feature-pill" id="feat3"><i class="fas fa-check-circle"></i> Maksu kortilla tai käteisellä</div>
-  </div>
-
-  <section>
-    <h2 class="section-title" id="servTitle">Palvelumme ja arvioidut hinnat</h2>
-    <p class="section-desc" id="servDesc">Palvelemme Helsingin seudulla – Espoo ja Vantaa mukaan lukien – ympäri vuorokauden.</p>
-    <div class="services-grid">
-      <div class="service-card">
-        <div>
-          <div class="service-icon"><i class="fas fa-plane-departure"></i></div>
-          <h3 id="s1Title">Kuljetus Helsinki-Vantaan lentoasemalle</h3>
-          <p id="s1Desc">Suora nouto- ja jättöpalvelu Helsinki-Vantaan lentoasemalle ja sieltä pois, sisältäen lentojen aikataulujen seurannan.</p>
-        </div>
-        <span class="price-tag" id="s1Price">Alkaen 35 €</span>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <div class="service-icon"><i class="fas fa-route"></i></div>
-          <h3 id="s2Title">Pitkän matkan kuljetukset</h3>
-          <p id="s2Desc">Turvallinen ja mukava kyyti myös pidemmille matkoille ympäri suomen - aina sovitulla hinnalla.</p>
-        </div>
-        <span class="price-tag" id="s2Price">Kysy tarjous tai kiinteä hinta</span>
-      </div>
-
-      <div class="service-card">
-        <div>
-          <div class="service-icon"><i class="fas fa-taxi"></i></div>
-          <h3 id="s3Title">Matkat kaupungin sisällä</h3>
-          <p id="s3Desc">Nopea ja mukava kuljetus kaikkiin päivittäisiin menoihisi – olipa kyseessä käynti sairaalassa tai liiketapaaminen.</p>
-        </div>
-        <span class="price-tag" id="s3Price">Käyttöperusteinen hinta tai kiinteä hinta</span>
-      </div>
+<section class="section">
+  <h2 id="servTitle">Palvelumme</h2>
+  <div class="services">
+    <div class="service">
+      <h3 id="s1Title">Matkat kaupungin sisällä</h3>
+      <p id="s1Desc">Nopea ja mukava kuljetus kaikkiin päivittäisiin menoihisi – olipa kyseessä käynti sairaalassa tai liiketapaaminen.</p>
+      <p id="s1Price">Käyttöperusteinen hinta tai kiinteä hinta</p>
     </div>
-  </section>
 
-  <div class="drivers-section">
-    <h2 class="section-title" id="driversTitle">Kuljettajamme</h2>
-    <p class="section-desc" id="driversDesc">Voit soittaa tai lähettää viestin suoraan haluamallesi kuljettajalle.</p>
-    <div class="driver-cards">
-      <div class="driver-card">
-        <img src="ahmad.jpg" class="driver-avatar" alt="Ahmad">
-        <div class="driver-name">Ahmad</div>
+    <div class="service">
+      <h3 id="s2Title">Pitkän matkan kuljetukset</h3>
+      <p id="s2Desc">Turvallinen ja mukava kyyti myös pidemmille matkoille ympäri suomen - aina sovitulla hinnalla.</p>
+      <p id="s2Price">Kysy tarjous tai kiinteä hinta</p>
+    </div>
+
+    <div class="service">
+      <h3 id="s3Title">Kuljetus Helsinki-Vantaan lentoasemalle</h3>
+      <p id="s3Desc">Suora nouto- ja jättöpalvelu Helsinki-Vantaan lentoasemalle ja sieltä pois, sisältäen lentojen aikataulujen seurannan.</p>
+      <p id="s3Price">Alkaen 40 €</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 id="driversTitle">Kuljettajamme</h2>
+  <div class="drivers-container">
+    <div class="drivers">
+      <div class="driver">
+        <img src="ahmad.jpg" class="driver-photo" alt="Ahmad">
+        <h3>Ahmad</h3>
         <a href="tel:+358449857583" class="driver-phone">+358 44 985 7583</a>
         <div class="driver-actions">
           <a href="tel:+358449857583" class="btn-call"><i class="fas fa-phone"></i> <span class="call-txt">Soita</span></a>
@@ -779,9 +582,9 @@ footer {
         </div>
       </div>
 
-      <div class="driver-card">
-        <img src="mohammed.jpg" class="driver-avatar" alt="Mohammed">
-        <div class="driver-name">Mohammed</div>
+      <div class="driver">
+        <img src="mohammed.jpg" class="driver-photo" alt="Mohammed">
+        <h3>Mohammed</h3>
         <a href="tel:+358465444011" class="driver-phone">+358 46 544 4011</a>
         <div class="driver-actions">
           <a href="tel:+358465444011" class="btn-call"><i class="fas fa-phone"></i> <span class="call-txt">Soita</span></a>
@@ -789,72 +592,53 @@ footer {
         </div>
       </div>
 
-      <div class="driver-card">
-        <img src="Alaa.jpg" class="driver-avatar" alt="Alaaaldin">
-        <div class="driver-name">Alaaaldin</div>
-        <a href="tel:+358465242976" class="driver-phone">+358 46 524 2976</a>
+      <div class="driver">
+        <img src="Alaa.jpg" class="driver-photo" alt="Alaaaldin">
+        <h3>Alaaaldin</h3>
+        <a href="tel:+358458556611" class="driver-phone">+358 45 855 6611</a>
         <div class="driver-actions">
-          <a href="tel:+358465242976" class="btn-call"><i class="fas fa-phone"></i> <span class="call-txt">Soita</span></a>
-          <button type="button" class="btn-wa" onclick="openDirectWhatsApp('358465242976', 'Alaaaldin')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+          <a href="tel:+358458556611" class="btn-call"><i class="fas fa-phone"></i> <span class="call-txt">Soita</span></a>
+          <button type="button" class="btn-wa" onclick="openDirectWhatsApp('358458556611', 'Alaaaldin')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
         </div>
       </div>
     </div>
   </div>
+</section>
 
-  <section id="booking">
-    <h2 class="section-title" id="bookTitle">Varaa matkasi nyt</h2>
-    <p class="section-desc" id="bookDesc">Täytä tiedot ja paina vihreää nappia – voit valita kenelle kuljettajalle varaus lähetetään.</p>
-    <div class="booking-card">
-      <form onsubmit="openDriverPickerModal(); return false;">
+<section class="section" id="booking">
+  <h2 id="bookTitle">Varaa Taksi</h2>
+  <div class="booking">
+    <form onsubmit="openDriverPickerModal(); return false;">
+      <input type="text" id="name" placeholder="Nimi" required>
+      <input type="text" id="pickup" placeholder="Lähtöpaikka" autocomplete="off" required>
+      <div id="pickupSuggestions"></div>
+      <input type="text" id="destination" placeholder="Määränpää" autocomplete="off" required>
+      <div id="destinationSuggestions"></div>
+
+      <div class="booking-row">
         <div class="field-group">
-          <label for="name" id="lblName">Nimi</label>
-          <input type="text" id="name" placeholder="Asiakkaan nimi" required>
+          <label for="pickupDate" id="lblDate">Päivämäärä</label>
+          <input type="date" id="pickupDate" required>
         </div>
-
         <div class="field-group">
-          <label for="pickup" id="lblPickup">Lähtöpaikka</label>
-          <input type="text" id="pickup" placeholder="Esim. Kamppi, Helsinki" autocomplete="off" required>
-          <div id="pickupSuggestions"></div>
+          <label for="pickupTime" id="lblTime">Kellonaika</label>
+          <input type="time" id="pickupTime" required>
         </div>
+      </div>
 
-        <div class="field-group">
-          <label for="destination" id="lblDest">Määränpää</label>
-          <input type="text" id="destination" placeholder="Esim. Helsinki-Vantaan lentoasema" autocomplete="off" required>
-          <div id="destinationSuggestions"></div>
-        </div>
+      <div class="field-group">
+        <label for="paymentMethod" id="lblPay">Maksutapa</label>
+        <select id="paymentMethod" required>
+          <option value="Korttimaksu" id="optCard">Korttimaksu</option>
+          <option value="Käteinen" id="optCash">Käteinen</option>
+        </select>
+      </div>
 
-        <div class="two-col">
-          <div class="field-group">
-            <label for="pickupDate" id="lblDate">Päivämäärä</label>
-            <input type="date" id="pickupDate" required>
-          </div>
-          <div class="field-group">
-            <label for="pickupTime" id="lblTime">Kellonaika</label>
-            <input type="time" id="pickupTime" required>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label for="paymentMethod" id="lblPay">Maksutapa</label>
-          <select id="paymentMethod" required>
-            <option value="Korttimaksu" id="optCard">Korttimaksu</option>
-            <option value="Käteinen" id="optCash">Käteinen</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label for="notes" id="lblNotes">Lisätiedot</label>
-          <textarea id="notes" rows="3" placeholder="Lennon numero, matkatavarat tms."></textarea>
-        </div>
-
-        <button type="submit" class="submit-btn" id="btnSubmitForm">
-          <i class="fab fa-whatsapp"></i> Varaa WhatsAppilla
-        </button>
-      </form>
-    </div>
-  </section>
-
-</div>
+      <textarea id="notes" rows="4" placeholder="Lisätiedot"></textarea>
+      <button type="submit" id="btnSubmitForm"><i class="fab fa-whatsapp"></i> Lähetä WhatsAppiin</button>
+    </form>
+  </div>
+</section>
 
 <!-- Driver Selection Popup Modal -->
 <div class="modal-overlay" id="driverModal" onclick="closeDriverPickerModal(event)">
@@ -885,12 +669,12 @@ footer {
         <i class="fab fa-whatsapp"></i>
       </button>
 
-      <button type="button" class="modal-driver-btn" onclick="confirmSendBooking('358465242976', 'Alaaaldin')">
+      <button type="button" class="modal-driver-btn" onclick="confirmSendBooking('358458556611', 'Alaaaldin')">
         <div class="modal-driver-info">
           <img src="Alaa.jpg" alt="Alaaaldin">
           <div>
             <strong>Alaaaldin</strong>
-            <span>+358 46 524 2976</span>
+            <span>+358 45 855 6611</span>
           </div>
         </div>
         <i class="fab fa-whatsapp"></i>
@@ -899,216 +683,149 @@ footer {
   </div>
 </div>
 
-<section class="about-contact">
-  <div class="about-grid">
-    <div>
-      <h4>Helsinki Express Taksi</h4>
-      <p id="aboutDesc">Suomessa toimiva, luvanvarainen henkilökuljetusyritys; panostamme täsmällisyyteen ja asiakkaidemme täydelliseen mukavuuteen.</p>
-      <p id="aboutPay"><i class="fas fa-check-circle" style="color:#25D366;"></i> Maksu kortilla tai käteisellä</p>
-    </div>
-
-    <div>
-      <h4 id="contactTitle">Yhteystiedot</h4>
-      <p><i class="fas fa-phone"></i> <a href="tel:+358449857583">+358 44 985 7583</a> (Ahmad)</p>
-      <p><i class="fas fa-phone"></i> <a href="tel:+358465444011">+358 46 544 4011</a> (Mohammed)</p>
-      <p><i class="fas fa-phone"></i> <a href="tel:+358465242976">+358 46 524 2976</a> (Alaaaldin)</p>
-      <p><i class="fas fa-envelope"></i> <a href="mailto:ahmadhalil2002@icloud.com">ahmadhalil2002@icloud.com</a></p>
-      <p><i class="fas fa-building"></i> Y-tunnus: 3532378-2</p>
-    </div>
-  </div>
+<section class="contact">
+  <h2 id="contactTitle">Yhteystiedot</h2>
+  <p>📞 <a href="tel:+358449857583">+358 44 985 7583</a></p>
+  <p>📞 <a href="tel:+358465444011">+358 46 544 4011</a></p>
+  <p>📞 <a href="tel:+358465242976">+358 45 855 6611</a></p>
+  <p>✉️ <a href="mailto:ahmadhalil2002@icloud.com">ahmadhalil2002@icloud.com</a></p>
+  <p>🏢 Y-tunnus: 3532378-2</p>
+  <p>📍 Helsinki, Finland</p>
 </section>
 
 <footer>
-  <div>© Helsinki Express Taxi | Khalil Taxi</div>
-  <div class="developer-credit">Toteutus: ALAAALDIN ALKHALIL</div>
+  <div>© Taxi Al-Khalil Helsinki</div>
+  <div class="developer-credit">Sivuston on suunnitellut ALAAALDIN ALKHALIL</div>
 </footer>
 
 <script>
-const taxiCandidates = ["auto.jpg", "Auto.jpg", "AUTO.JPG", "auto.jpeg", "auto.png", "taxi.jpg"];
-let taxiCandidateIdx = 0;
-
-function handleTaxiImgError(img) {
-  taxiCandidateIdx++;
-  if (taxiCandidateIdx < taxiCandidates.length) {
-    img.src = taxiCandidates[taxiCandidateIdx];
-  }
-}
-
 const translations = {
   fi: {
     dir: "ltr",
     navBadge: '<i class="fas fa-clock"></i> Helsinki &amp; Lentoasema 24/7',
-    heroTitle: "Nopea ja luotettava <span>taksipalvelu</span> Helsingissä ja lentoasemalla, 24/7",
-    heroCta: '<i class="fab fa-whatsapp"></i> Varaa taksi nyt',
-    feat1: '<i class="fas fa-check-circle"></i> Saatavilla ympäri vuorokauden',
-    feat2: '<i class="fas fa-check-circle"></i> Helsinki-Vantaan lentokenttäkuljetus',
-    feat3: '<i class="fas fa-check-circle"></i> Maksu kortilla tai käteisellä',
-    bookTitle: "Varaa matkasi nyt",
-    bookDesc: "Täytä tiedot ja paina vihreää nappia – voit valita kenelle kuljettajalle varaus lähetetään.",
-    lblName: "Nimi",
-    phName: "Asiakkaan nimi",
-    lblPickup: "Lähtöpaikka",
-    phPickup: "Esim. Kamppi, Helsinki",
-    lblDest: "Määränpää",
-    phDest: "Esim. Helsinki-Vantaan lentoasema",
+    heroSub: "Luotettava taksi Helsingissä ja lentoasemalla 24/7 – kiinteät ja läpinäkyvät hinnat.",
+    heroCta: '<i class="fab fa-whatsapp"></i> Varaa Taksi Nyt',
+    servTitle: "Palvelumme",
+    s1Title: "Matkat kaupungin sisällä",
+    s1Desc: "Nopea ja mukava kuljetus kaikkiin päivittäisiin menoihisi – olipa kyseessä käynti sairaalassa tai liiketapaaminen.",
+    s1Price: "Käyttöperusteinen hinta tai kiinteä hinta",
+    s2Title: "Pitkän matkan kuljetukset",
+    s2Desc: "Turvallinen ja mukava kyyti myös pidemmille matkoille ympäri suomen - aina sovitulla hinnalla.",
+    s2Price: "Kysy tarjous tai kiinteä hinta",
+    s3Title: "Kuljetus Helsinki-Vantaan lentoasemalle",
+    s3Desc: "Suora nouto- ja jättöpalvelu Helsinki-Vantaan lentoasemalle ja sieltä pois, sisältäen lentojen aikataulujen seurannan.",
+    s3Price: "Alkaen 35 €",
+    driversTitle: "Kuljettajamme",
+    callTxt: "Soita",
+    bookTitle: "Varaa Taksi",
+    phName: "Nimi",
+    phPickup: "Lähtöpaikka",
+    phDest: "Määränpää",
     lblDate: "Päivämäärä",
     lblTime: "Kellonaika",
     lblPay: "Maksutapa",
     optCard: "Korttimaksu",
     optCash: "Käteinen",
-    lblNotes: "Lisätiedot",
-    phNotes: "Lennon numero, matkatavarat tms.",
-    btnSubmitForm: '<i class="fab fa-whatsapp"></i> Varaa WhatsAppilla',
-    driversTitle: "Kuljettajamme",
-    driversDesc: "Voit soittaa tai lähettää viestin suoraan haluamallesi kuljettajalle.",
-    callTxt: "Soita",
-    servTitle: "Palvelumme ja arvioidut hinnat",
-    servDesc: "Palvelemme Helsingin seudulla – Espoo ja Vantaa mukaan lukien – ympäri vuorokauden.",
-    s1Title: "Kuljetus Helsinki-Vantaan lentoasemalle",
-    s1Desc: "Suora nouto- ja jättöpalvelu Helsinki-Vantaan lentoasemalle ja sieltä pois, sisältäen lentojen aikataulujen seurannan.",
-    s1Price: "Alkaen 35 €",
-    s2Title: "Pitkän matkan kuljetukset",
-    s2Desc: "Turvallinen ja mukava kyyti myös pidemmille matkoille ympäri suomen - aina sovitulla hinnalla.",
-    s2Price: "Kysy tarjous tai kiinteä hinta",
-    s3Title: "Matkat kaupungin sisällä",
-    s3Desc: "Nopea ja mukava kuljetus kaikkiin päivittäisiin menoihisi – olipa kyseessä käynti sairaalassa tai liiketapaaminen.",
-    s3Price: "Käyttöperusteinen hinta tai kiinteä hinta",
+    phNotes: "Lisätiedot",
+    btnSubmitForm: '<i class="fab fa-whatsapp"></i> Lähetä WhatsAppiin',
     modalTitle: "Valitse kuljettaja",
     modalSub: "Klikkaa kuljettajaa lähettääksesi varauksen WhatsAppissa:",
-    aboutDesc: "Suomessa toimiva, luvanvarainen henkilökuljetusyritys; panostamme täsmällisyyteen ja asiakkaidemme täydelliseen mukavuuteen.",
-    aboutPay: '<i class="fas fa-check-circle" style="color:#25D366;"></i> Maksu kortilla tai käteisellä',
     contactTitle: "Yhteystiedot"
   },
   en: {
     dir: "ltr",
     navBadge: '<i class="fas fa-clock"></i> Helsinki &amp; Airport 24/7',
-    heroTitle: "Fast and reliable <span>taxi service</span> in Helsinki and at the airport, 24/7",
-    heroCta: '<i class="fab fa-whatsapp"></i> Book a taxi now',
-    feat1: '<i class="fas fa-check-circle"></i> Available 24/7',
-    feat2: '<i class="fas fa-check-circle"></i> Helsinki Airport transfers',
-    feat3: '<i class="fas fa-check-circle"></i> Card or cash payment',
-    bookTitle: "Book your ride now",
-    bookDesc: "Fill in the details and press the green button – choose which driver receives your booking.",
-    lblName: "Name",
-    phName: "Passenger name",
-    lblPickup: "Pickup location",
-    phPickup: "E.g. Kamppi, Helsinki",
-    lblDest: "Destination",
-    phDest: "E.g. Helsinki-Vantaa Airport",
+    heroSub: "Reliable taxi in Helsinki and at the airport 24/7 – fixed and transparent prices.",
+    heroCta: '<i class="fab fa-whatsapp"></i> Book Taxi Now',
+    servTitle: "Our Services",
+    s1Title: "City Rides",
+    s1Desc: "Fast and comfortable transport for all your daily trips – whether a hospital visit or a business meeting.",
+    s1Price: "Metered or fixed price",
+    s2Title: "Long-Distance Transfers",
+    s2Desc: "Safe and comfortable rides for longer trips across Finland – always at an agreed fixed price.",
+    s2Price: "Ask for a quote or fixed price",
+    s3Title: "Helsinki-Vantaa Airport Transfer",
+    s3Desc: "Direct pickup and drop-off service to and from Helsinki-Vantaa Airport, including flight schedule tracking.",
+    s3Price: "Starting from 35 €",
+    driversTitle: "Our Drivers",
+    callTxt: "Call",
+    bookTitle: "Book a Taxi",
+    phName: "Name",
+    phPickup: "Pickup location",
+    phDest: "Destination",
     lblDate: "Date",
     lblTime: "Time",
     lblPay: "Payment method",
     optCard: "Card payment",
     optCash: "Cash",
-    lblNotes: "Additional notes",
-    phNotes: "Flight number, luggage, etc.",
-    btnSubmitForm: '<i class="fab fa-whatsapp"></i> Book via WhatsApp',
-    driversTitle: "Our Drivers",
-    driversDesc: "You can call or message your preferred driver directly.",
-    callTxt: "Call",
-    servTitle: "Our Services & Estimated Prices",
-    servDesc: "We serve the Helsinki metropolitan area – including Espoo and Vantaa – around the clock.",
-    s1Title: "Helsinki-Vantaa Airport Transfer",
-    s1Desc: "Direct pickup and drop-off service to and from Helsinki-Vantaa Airport, including flight schedule tracking.",
-    s1Price: "Starting from 35 €",
-    s2Title: "Long-distance transfers",
-    s2Desc: "Safe and comfortable rides for longer trips across Finland – always at an agreed fixed price.",
-    s2Price: "Ask for a quote or fixed price",
-    s3Title: "City rides",
-    s3Desc: "Fast and comfortable transport for all your daily trips – whether a hospital visit or a business meeting.",
-    s3Price: "Metered or fixed price",
+    phNotes: "Additional notes",
+    btnSubmitForm: '<i class="fab fa-whatsapp"></i> Send via WhatsApp',
     modalTitle: "Select a driver",
     modalSub: "Click a driver to send your booking via WhatsApp:",
-    aboutDesc: "Licensed passenger transport company operating in Finland; we focus on punctuality and complete passenger comfort.",
-    aboutPay: '<i class="fas fa-check-circle" style="color:#25D366;"></i> Pay by card or cash',
     contactTitle: "Contact Information"
   },
   sv: {
     dir: "ltr",
     navBadge: '<i class="fas fa-clock"></i> Helsingfors &amp; Flygplats 24/7',
-    heroTitle: "Snabb och pålitlig <span>taxiservice</span> i Helsingfors och på flygplatsen, 24/7",
-    heroCta: '<i class="fab fa-whatsapp"></i> Boka taxi nu',
-    feat1: '<i class="fas fa-check-circle"></i> Tillgänglig dygnet runt',
-    feat2: '<i class="fas fa-check-circle"></i> Flygplatstransfer Helsingfors-Vanda',
-    feat3: '<i class="fas fa-check-circle"></i> Betalning med kort eller kontant',
-    bookTitle: "Boka din resa nu",
-    bookDesc: "Fyll i uppgifterna och tryck på den gröna knappen – välj vilken förare som tar emot bokningen.",
-    lblName: "Namn",
-    phName: "Passagerarens namn",
-    lblPickup: "Upphämtningsplats",
-    phPickup: "T.ex. Kampen, Helsingfors",
-    lblDest: "Destination",
-    phDest: "T.ex. Helsingfors-Vanda flygplats",
+    heroSub: "Pålitlig taxi i Helsingfors och på flygplatsen 24/7 – fasta och transparenta priser.",
+    heroCta: '<i class="fab fa-whatsapp"></i> Boka Taxi Nu',
+    servTitle: "Våra Tjänster",
+    s1Title: "Resor inom staden",
+    s1Desc: "Snabb och bekväm transport för alla dina dagliga ärenden – oavsett om det gäller sjukhusbesök eller affärsmöte.",
+    s1Price: "Taxameter eller fast pris",
+    s2Title: "Långdistansresor",
+    s2Desc: "Trygg och bekväm resa även för längre sträckor i hela Finland – alltid till överenskommet pris.",
+    s2Price: "Begär offert eller fast pris",
+    s3Title: "Transfer till Helsingfors-Vanda flygplats",
+    s3Desc: "Direkt upphämtning och lämning till och från Helsingfors-Vanda flygplats, inklusive flyguppföljning.",
+    s3Price: "Från 35 €",
+    driversTitle: "Våra Förare",
+    callTxt: "Ring",
+    bookTitle: "Boka Taxi",
+    phName: "Namn",
+    phPickup: "Upphämtningsplats",
+    phDest: "Destination",
     lblDate: "Datum",
     lblTime: "Klockslag",
     lblPay: "Betalsätt",
     optCard: "Kortbetalning",
     optCash: "Kontant",
-    lblNotes: "Tilläggsuppgifter",
-    phNotes: "Flightnummer, bagage m.m.",
-    btnSubmitForm: '<i class="fab fa-whatsapp"></i> Boka via WhatsApp',
-    driversTitle: "Våra förare",
-    driversDesc: "Du kan ringa eller skicka meddelande direkt till önskad förare.",
-    callTxt: "Ring",
-    servTitle: "Våra tjänster och uppskattade priser",
-    servDesc: "Vi betjänar Helsingforsregionen – inklusive Esbo och Vanda – dygnet runt.",
-    s1Title: "Transfer till Helsingfors-Vanda flygplats",
-    s1Desc: "Direkt upphämtning och lämning till och från Helsingfors-Vanda flygplats, inklusive flyguppföljning.",
-    s1Price: "Från 35 €",
-    s2Title: "Långdistansresor",
-    s2Desc: "Trygg och bekväm resa även för längre sträckor i hela Finland – alltid till överenskommet pris.",
-    s2Price: "Begär offert eller fast pris",
-    s3Title: "Resor inom staden",
-    s3Desc: "Snabb och bekväm transport för alla dina dagliga ärenden – oavsett om det gäller sjukhusbesök eller affärsmöte.",
-    s3Price: "Taxameter eller fast pris",
+    phNotes: "Tilläggsuppgifter",
+    btnSubmitForm: '<i class="fab fa-whatsapp"></i> Skicka till WhatsApp',
     modalTitle: "Välj förare",
     modalSub: "Klicka på en förare för att skicka bokningen via WhatsApp:",
-    aboutDesc: "Licensierat persontransportföretag i Finland; vi satsar på punktlighet och fullständig komfort för våra kunder.",
-    aboutPay: '<i class="fas fa-check-circle" style="color:#25D366;"></i> Betala med kort eller kontant',
     contactTitle: "Kontaktuppgifter"
   },
   ar: {
     dir: "rtl",
     navBadge: '<i class="fas fa-clock"></i> هلسنكي والمطار 24/7',
-    heroTitle: "خدمة <span>تاكسي</span> سريعة وموثوقة في هلسنكي والمطار على مدار الساعة 24/7",
+    heroSub: "تاكسي موثوق في هلسنكي والمطار على مدار الساعة 24/7 – أسعار ثابتة وواضحة.",
     heroCta: '<i class="fab fa-whatsapp"></i> احجز تاكسي الآن',
-    feat1: '<i class="fas fa-check-circle"></i> متوفرون على مدار الساعة',
-    feat2: '<i class="fas fa-check-circle"></i> توصيل مطار هلسنكي فانتا',
-    feat3: '<i class="fas fa-check-circle"></i> الدفع بالبطاقة أو نقداً',
-    bookTitle: "احجز رحلتك الآن",
-    bookDesc: "أدخل بيانات الرحلة واضغط على الزر الأخضر – واختر السائق الذي تريد إرسال الحجز إليه.",
-    lblName: "الاسم",
-    phName: "اسم العميل",
-    lblPickup: "نقطة الانطلاق",
-    phPickup: "مثال: Kamppi, Helsinki",
-    lblDest: "الوجهة",
-    phDest: "مثال: Helsinki-Vantaan lentoasema",
+    servTitle: "خدماتنا",
+    s1Title: "التنقلات داخل المدينة",
+    s1Desc: "توصيل سريع ومريح لجميع مشاويرك اليومية – سواء لزيارة المستشفى أو لاجتماعات العمل.",
+    s1Price: "حسب العداد أو بسعر ثابت",
+    s2Title: "رحلات المسافات الطويلة",
+    s2Desc: "رحلات آمنة ومريحة للمسافات الطويلة في جميع أنحاء فنلندا – دائماً بسعر متفق عليه مسبقاً.",
+    s2Price: "اطلب عرض سعر أو سعراً ثابتاً",
+    s3Title: "التوصيل من وإلى مطار هلسنكي فانتا",
+    s3Desc: "خدمة استقبال وتوصيل مباشرة إلى مطار هلسنكي فانتا ومنه، مع متابعة مواعيد الرحلات الجوية.",
+    s3Price: "ابتداءً من 35 €",
+    driversTitle: "سائقونا",
+    callTxt: "اتصال",
+    bookTitle: "احجز تاكسي",
+    phName: "الاسم",
+    phPickup: "نقطة الانطلاق",
+    phDest: "الوجهة",
     lblDate: "التاريخ",
     lblTime: "الوقت",
     lblPay: "طريقة الدفع",
     optCard: "الدفع بالبطاقة",
     optCash: "الدفع نقداً",
-    lblNotes: "ملاحظات إضافية",
-    phNotes: "رقم الرحلة الجوية، الحقائب، إلخ.",
-    btnSubmitForm: '<i class="fab fa-whatsapp"></i> احجز عبر واتساب',
-    driversTitle: "سائقونا",
-    driversDesc: "يمكنك الاتصال أو مراسلة السائق الذي تفضله مباشرة.",
-    callTxt: "اتصال",
-    servTitle: "خدماتنا والأسعار التقديرية",
-    servDesc: "نخدم منطقة هلسنكي الكبرى – بما في ذلك إسبو وفانتا – على مدار الساعة.",
-    s1Title: "التوصيل من وإلى مطار هلسنكي فانتا",
-    s1Desc: "خدمة استقبال وتوصيل مباشرة إلى مطار هلسنكي فانتا ومنه، مع متابعة مواعيد الرحلات الجوية.",
-    s1Price: "ابتداءً من 35 €",
-    s2Title: "رحلات المسافات الطويلة",
-    s2Desc: "رحلات آمنة ومريحة للمسافات الطويلة في جميع أنحاء فنلندا – دائماً بسعر متفق عليه مسبقاً.",
-    s2Price: "اطلب عرض سعر أو سعراً ثابتاً",
-    s3Title: "التنقلات داخل المدينة",
-    s3Desc: "توصيل سريع ومريح لجميع مشاويرك اليومية – سواء لزيارة المستشفى أو لاجتماعات العمل.",
-    s3Price: "حسب العداد أو بسعر ثابت",
+    phNotes: "ملاحظات إضافية",
+    btnSubmitForm: '<i class="fab fa-whatsapp"></i> إرسال إلى واتساب',
     modalTitle: "اختر السائق",
     modalSub: "اضغط على السائق لإرسال حجزك عبر واتساب:",
-    aboutDesc: "شركة نقل ركاب مرخصة تعمل في فنلندا؛ نحرص على الدقة في المواعيد والراحة التامة لعملائنا.",
-    aboutPay: '<i class="fas fa-check-circle" style="color:#25D366;"></i> الدفع بالبطاقة أو نقداً',
     contactTitle: "معلومات التواصل"
   }
 };
@@ -1122,32 +839,9 @@ function setLanguage(lang, btn) {
   document.documentElement.dir = t.dir;
 
   document.getElementById("navBadge").innerHTML = t.navBadge;
-  document.getElementById("heroTitle").innerHTML = t.heroTitle;
+  document.getElementById("heroSub").textContent = t.heroSub;
   document.getElementById("heroCta").innerHTML = t.heroCta;
-  document.getElementById("feat1").innerHTML = t.feat1;
-  document.getElementById("feat2").innerHTML = t.feat2;
-  document.getElementById("feat3").innerHTML = t.feat3;
-  document.getElementById("bookTitle").textContent = t.bookTitle;
-  document.getElementById("bookDesc").textContent = t.bookDesc;
-  document.getElementById("lblName").textContent = t.lblName;
-  document.getElementById("name").placeholder = t.phName;
-  document.getElementById("lblPickup").textContent = t.lblPickup;
-  document.getElementById("pickup").placeholder = t.phPickup;
-  document.getElementById("lblDest").textContent = t.lblDest;
-  document.getElementById("destination").placeholder = t.phDest;
-  document.getElementById("lblDate").textContent = t.lblDate;
-  document.getElementById("lblTime").textContent = t.lblTime;
-  document.getElementById("lblPay").textContent = t.lblPay;
-  document.getElementById("optCard").textContent = t.optCard;
-  document.getElementById("optCash").textContent = t.optCash;
-  document.getElementById("lblNotes").textContent = t.lblNotes;
-  document.getElementById("notes").placeholder = t.phNotes;
-  document.getElementById("btnSubmitForm").innerHTML = t.btnSubmitForm;
-  document.getElementById("driversTitle").textContent = t.driversTitle;
-  document.getElementById("driversDesc").textContent = t.driversDesc;
-  document.querySelectorAll(".call-txt").forEach(el => el.textContent = t.callTxt);
   document.getElementById("servTitle").textContent = t.servTitle;
-  document.getElementById("servDesc").textContent = t.servDesc;
   document.getElementById("s1Title").textContent = t.s1Title;
   document.getElementById("s1Desc").textContent = t.s1Desc;
   document.getElementById("s1Price").textContent = t.s1Price;
@@ -1157,10 +851,21 @@ function setLanguage(lang, btn) {
   document.getElementById("s3Title").textContent = t.s3Title;
   document.getElementById("s3Desc").textContent = t.s3Desc;
   document.getElementById("s3Price").textContent = t.s3Price;
+  document.getElementById("driversTitle").textContent = t.driversTitle;
+  document.querySelectorAll(".call-txt").forEach(el => el.textContent = t.callTxt);
+  document.getElementById("bookTitle").textContent = t.bookTitle;
+  document.getElementById("name").placeholder = t.phName;
+  document.getElementById("pickup").placeholder = t.phPickup;
+  document.getElementById("destination").placeholder = t.phDest;
+  document.getElementById("lblDate").textContent = t.lblDate;
+  document.getElementById("lblTime").textContent = t.lblTime;
+  document.getElementById("lblPay").textContent = t.lblPay;
+  document.getElementById("optCard").textContent = t.optCard;
+  document.getElementById("optCash").textContent = t.optCash;
+  document.getElementById("notes").placeholder = t.phNotes;
+  document.getElementById("btnSubmitForm").innerHTML = t.btnSubmitForm;
   document.getElementById("modalTitle").textContent = t.modalTitle;
   document.getElementById("modalSub").textContent = t.modalSub;
-  document.getElementById("aboutDesc").textContent = t.aboutDesc;
-  document.getElementById("aboutPay").innerHTML = t.aboutPay;
   document.getElementById("contactTitle").textContent = t.contactTitle;
 }
 
@@ -1250,7 +955,7 @@ function buildWhatsAppUrl(phone, text) {
 }
 
 function openDirectWhatsApp(phone, name) {
-  const text = "Hei " + name + " (Khalil Taxi), haluaisin varata taksin.";
+  const text = "Hei " + name + " (Taxi Khalil), haluaisin varata taksin.";
   window.open(buildWhatsAppUrl(phone, text), "_blank");
 }
 
@@ -1280,7 +985,7 @@ function confirmSendBooking(driverPhone, driverName) {
   const dateParts = rawDate.split("-");
   const formattedDate = dateParts.length === 3 ? dateParts[2] + "." + dateParts[1] + "." + dateParts[0] : rawDate;
 
-  let message = "Hei " + driverName + " (Khalil Taxi)! Haluaisin varata taksin:\n\n";
+  let message = "Hei " + driverName + " (Taxi Khalil)! Haluaisin varata taksin:\n\n";
   message += "Nimi: " + name + "\n";
   message += "Lähtöpaikka: " + pickup + "\n";
   message += "Määränpää: " + destination + "\n";
