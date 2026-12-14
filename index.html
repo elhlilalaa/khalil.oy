@@ -103,11 +103,11 @@ nav .brand {
   color: #FFC107;
 }
 
-/* Hero Section - Guaranteed Image Loading with <img> Tag */
+/* Hero Section - Optimized for both Desktop & Mobile */
 header {
   position: relative;
   min-height: 68vh;
-  background-color: #111;
+  background-color: #f4f4f4;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -124,14 +124,14 @@ header {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 30% center;
+  object-position: 35% 55%;
   z-index: 1;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to left, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.15) 100%);
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.42) 52%, rgba(0, 0, 0, 0.08) 100%);
   z-index: 2;
 }
 
@@ -186,23 +186,32 @@ header h1 span {
   transform: scale(1.03);
 }
 
+/* Mobile Layout - Vertical Studio Photo Fits Naturally with Top Text & Bottom Button */
 @media (max-width: 768px) {
   header {
-    min-height: 60vh;
-    padding: 30px 20px;
-    justify-content: flex-start;
+    min-height: 82vh;
+    padding: 36px 20px 36px;
+    justify-content: space-between;
     align-items: center;
     text-align: center;
   }
   .hero-bg-img {
-    object-position: 70% center;
+    object-position: center 52%;
   }
   .hero-overlay {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.45) 100%);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.08) 42%, rgba(0, 0, 0, 0.08) 68%, rgba(0, 0, 0, 0.72) 100%);
   }
   .hero-side-box {
     max-width: 100%;
+    height: 100%;
+    flex: 1;
+    justify-content: space-between;
     align-items: center;
+  }
+  html[dir="rtl"] header,
+  html[dir="rtl"] .hero-side-box {
+    align-items: center;
+    text-align: center;
   }
 }
 
@@ -855,7 +864,7 @@ footer {
 </footer>
 
 <script>
-const taxiCandidates = ["taxi.jpg", "Taxi.jpg", "TAXI.JPG", "taxi.jpeg", "taxi.png", "taxi.webp"];
+const taxiCandidates = ["auto.jpg", "Auto.jpg", "AUTO.JPG", "auto.jpeg", "auto.png", "taxi.jpg"];
 let taxiCandidateIdx = 0;
 
 function handleTaxiImgError(img) {
